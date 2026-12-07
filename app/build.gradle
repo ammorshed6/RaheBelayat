@@ -1,0 +1,31 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.ammorshed.rahebelayat'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.ammorshed.rahebelayat"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        debug { debuggable true }
+        release { minifyEnabled false }
+    }
+
+    // ছবিগুলো আগে থেকেই কমপ্রেসড, তাই আবার কমপ্রেস করার দরকার নেই
+    androidResources {
+        noCompress 'png', 'webp', 'html'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
